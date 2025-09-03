@@ -5,12 +5,10 @@ const url = "mongodb+srv://mojassamraza7:123ABCDefgh@mojassam.f11ttvz.mongodb.ne
 mongoose.connect(url)
 .then((result) => {
     console.log('Connected to MongoDB');
-    
 })
 .catch((error) => {
     console.log(error);
     
 });
 
-
-console.log('next task');
+module.exports = mongoose;

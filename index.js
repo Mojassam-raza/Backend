@@ -7,6 +7,7 @@ const app = express();
 const PORT = 5000;
 
 // middlewares
+app.use(express.json());
 app.use('/user', UserRouter);
 
 // Endpoint or rout
@@ -15,7 +16,7 @@ app.get('/', (req, res) => {
 });
 
 // Add
-app.get('/add', (req, res) => {
+app.post('/add', (req, res) => {
     res.send('add response from express')
 });
 
