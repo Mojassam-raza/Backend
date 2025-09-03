@@ -1,7 +1,13 @@
-import express from 'express';
+// import express from 'express';      OR
+const express = require('express');
+// import UserRouter from '';          OR
+const UserRouter = require('./routers/userRouter');
 
 const app = express();
 const PORT = 5000;
+
+// middlewares
+app.use('/user', UserRouter);
 
 // Endpoint or rout
 app.get('/', (req, res) => {
@@ -21,6 +27,16 @@ app.get('/getall', (req, res) => {
 // Delete
 app.get('/delete', (req, res) => {
     res.send('delete response from express')
+});
+
+// getbyid
+app.get('/getbyid', (req, res) => {
+    res.send('getbyid response from express')
+});
+
+// update
+app.get('/update', (req, res) => {
+    res.send('update response from express')
 });
 
 app.listen(PORT, () => {
