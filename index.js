@@ -2,6 +2,7 @@
 const express = require('express');
 // import UserRouter from '';          OR
 const UserRouter = require('./routers/userRouter');
+const productRouter = require('./routers/productRouter');
 
 const app = express();
 const PORT = 5000;
@@ -9,6 +10,7 @@ const PORT = 5000;
 // middlewares
 app.use(express.json());
 app.use('/user', UserRouter);
+app.use('/product', productRouter);
 
 // Endpoint or rout
 app.get('/', (req, res) => {
