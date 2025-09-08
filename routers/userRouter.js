@@ -27,15 +27,47 @@ router.get('/getall', (req, res) => {
 
 router.get('/getbycity/:city', (req, res) => {
     console.log(req.params.city);
-    res.send('getbycity response from  user');
+    
+    Model.findOne({city: req.params.city})
+    .then((err) => {
+        res.status(200).json(err);
+    }).catch((err) => {
+        console.log(err);
+        res.status(500).json(err);
+    });
 });
+
+// email
+router.get('/getbyEmail/:email', (req, res) => {
+    console.log(req.params.email);
+
+    Model.find({email: req.params.email})
+    .then((err) => {
+        res.status(200).json(err);
+    }).catch((err) => {
+        console.log(err);
+        res.status(500).json(err);
+    });
+});
+
+
+router.get('/getbyId/:id', (req, res) => {
+    console.log(req.params.id);
+
+    Model.findById(req.params.id)
+    .then((err) => {
+        res.status(200).json(err);
+    }).catch((err) => {
+        console.log(err);
+        res.status(500).json(err);
+    });
+});
+
 
 router.get('/delete', (req, res) => {
     res.send('delete response from  user');
 });
-router.get('/getbyid', (req, res) => {
-    res.send('getbyid response from  user');
-});
+
 router.get('/update', (req, res) => {
     res.send('update response from  user');
 });
