@@ -5,7 +5,6 @@ const schema = new mongoose.Schema({
     email: { type: String, required: true, unique: true },
     password: { type: String, required: true },
     city: { type: String, default: 'unknown' },
-   
     createdAt: { type: Date, default: Date.now }
 });
 

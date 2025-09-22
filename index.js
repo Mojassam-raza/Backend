@@ -3,11 +3,16 @@ const express = require('express');
 // import UserRouter from '';          OR
 const UserRouter = require('./routers/userRouter');
 const productRouter = require('./routers/productRouter');
+const cors = require('cors');
 
 const app = express();
 const PORT = 5000;
 
 // middlewares
+app.use(cors({
+    origin: ['http://localhost:3000']
+}))
+
 app.use(express.json());
 app.use('/user', UserRouter);
 app.use('/product', productRouter);
